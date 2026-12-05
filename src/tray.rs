@@ -6,8 +6,8 @@ use windows::Win32::UI::Shell::{
     Shell_NotifyIconW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    AppendMenuW, CreatePopupMenu, DestroyMenu, GetCursorPos, LoadIconW, PostMessageW,
-    SetForegroundWindow, TrackPopupMenu, IDI_APPLICATION, MF_STRING, TPM_RETURNCMD,
+    AppendMenuW, CreatePopupMenu, DestroyMenu, GetCursorPos, PostMessageW,
+    SetForegroundWindow, TrackPopupMenu, MF_STRING, TPM_RETURNCMD,
     TPM_RIGHTBUTTON, WM_APP, WM_NULL,
 };
 
@@ -27,7 +27,7 @@ pub fn add(hwnd: HWND) {
     let mut nid = data(hwnd);
     nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     nid.uCallbackMessage = MSG_TRAY;
-    nid.hIcon = unsafe { LoadIconW(None, IDI_APPLICATION).unwrap_or_default() };
+    nid.hIcon = crate::icon::tray_icon();
     let tip: Vec<u16> = "dieTafel (右Ctrl+L で起動)".encode_utf16().collect();
     let n = tip.len().min(nid.szTip.len() - 1);
     nid.szTip[..n].copy_from_slice(&tip[..n]);

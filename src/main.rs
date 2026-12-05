@@ -10,6 +10,7 @@
 
 mod canvas;
 mod hooks;
+mod icon;
 mod overlay;
 mod tray;
 
